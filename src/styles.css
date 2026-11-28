@@ -789,3 +789,94 @@ code {
     transition: none;
   }
 }
+
+/* ---- Arte con código ---- */
+
+.arte-rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+  gap: 22px;
+  align-items: start;
+}
+
+.arte-lienzo-marco {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.arte-lienzo {
+  --fondo-lienzo: #ffffff;
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.arte-botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.arte-animar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.arte-paletas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.arte-paleta {
+  padding: 8px 4px;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+.arte-paleta[aria-checked='true'] {
+  border-color: var(--ink);
+}
+
+.arte-paleta.arcoiris {
+  background: linear-gradient(90deg, #f43f5e, #f59e0b, #22c55e, #3b82f6, #a855f7);
+}
+
+.arte-paleta.atardecer {
+  background: linear-gradient(90deg, #ec4899, #f97316, #facc15);
+}
+
+.arte-paleta.mar {
+  background: linear-gradient(90deg, #14b8a6, #0ea5e9, #6366f1);
+}
+
+.arte-paleta.uno {
+  background: #6d28d9;
+}
+
+.arte-pista {
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .arte-rejilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
