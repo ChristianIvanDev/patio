@@ -661,8 +661,9 @@ code {
 
 .r-lista .r-lista {
   margin: 6px 0 2px 14px;
-  padding-left: 10px;
-  border-left: 3px solid var(--b);
+  padding: 6px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--b) 12%, transparent);
 }
 
 .r-bloque {
