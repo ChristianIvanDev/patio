@@ -2,7 +2,7 @@
   "name": "patio",
   "private": true,
   "license": "MIT",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Seis actividades para ver para qué sirve programar: cambia las reglas de un juego, programa un robot, dibuja con código, arma un obby y usa herramientas de la vida real.",
   "scripts": {
