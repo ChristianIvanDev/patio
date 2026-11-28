@@ -1,14 +1,8 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { ACTIVIDADES, porId } from './actividades/lista';
+import { VISTAS } from './actividades/vistas';
 
 const leerRuta = () => window.location.hash.replace(/^#\/?/, '');
-
-/** Cada actividad registra aquí su componente; la portada no necesita conocerlos. */
-const VISTAS: Record<string, () => ReactNode> = {};
-
-export function registrar(id: string, vista: () => ReactNode) {
-  VISTAS[id] = vista;
-}
 
 function Portada() {
   return (

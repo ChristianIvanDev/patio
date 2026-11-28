@@ -316,3 +316,187 @@ code {
     padding: 16px;
   }
 }
+
+/* ---- Escenario de plataformas ---- */
+
+.escenario {
+  display: grid;
+  gap: 10px;
+}
+
+.lienzo-marco {
+  position: relative;
+}
+
+.lienzo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
+  touch-action: none;
+}
+
+.cartel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  justify-items: center;
+  border-radius: var(--radius);
+  background: rgb(35 23 61 / 0.55);
+  color: #fff;
+  text-align: center;
+}
+
+.cartel strong {
+  font: 600 28px var(--display);
+}
+
+.controles-tactiles {
+  display: none;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.controles-tactiles > div {
+  display: flex;
+  gap: 10px;
+}
+
+.tactil {
+  width: 72px;
+  height: 64px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 28px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.tactil:active {
+  background: var(--rosa);
+}
+
+@media (pointer: coarse) {
+  .controles-tactiles {
+    display: flex;
+  }
+
+  .ayuda-teclas {
+    display: none;
+  }
+}
+
+.ayuda-teclas {
+  margin: 0;
+}
+
+/* ---- Cambia el juego ---- */
+
+.juego-rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  gap: 22px;
+  align-items: start;
+}
+
+.juego-columna {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.modos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.modos .boton {
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+.deslizadores {
+  display: grid;
+  gap: 12px;
+}
+
+.deslizador {
+  display: grid;
+  gap: 4px;
+}
+
+.deslizador-nombre {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.deslizador output {
+  flex-shrink: 0;
+  font: 600 14px var(--mono);
+  color: var(--accent-ink);
+}
+
+.deslizador input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.colores {
+  display: flex;
+  gap: 8px;
+}
+
+.color {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid var(--line-strong);
+  cursor: pointer;
+}
+
+.color[aria-checked='true'] {
+  border-color: var(--ink);
+}
+
+.codigo-titulo {
+  margin: 18px 0 6px;
+  font-size: 16px;
+}
+
+.codigo-vivo {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #23173d;
+  color: #e9e2ff;
+  font: 13.5px/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.codigo-vivo .cambiado {
+  color: #fde68a;
+  font-weight: 600;
+}
+
+.codigo-vivo .comentario {
+  color: #a99cc9;
+}
+
+@media (max-width: 900px) {
+  .juego-rejilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
