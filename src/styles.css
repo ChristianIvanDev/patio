@@ -500,3 +500,292 @@ code {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---- Programa al robot ---- */
+
+.r-niveles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.r-nivel {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  font: 600 18px var(--display);
+  cursor: pointer;
+}
+
+.r-nivel.actual {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.r-medalla {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--amarillo);
+}
+
+.r-medalla:not(:empty) {
+  padding: 3px 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.r-rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.r-idea {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+}
+
+.r-tablero {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.r-pared {
+  fill: var(--accent);
+}
+
+.r-piso {
+  fill: var(--surface-2);
+}
+
+.r-robot {
+  transition: transform 160ms ease;
+}
+
+.r-cuerpo {
+  fill: var(--rosa);
+}
+
+.r-nariz {
+  fill: var(--amarillo);
+}
+
+.r-botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 10px;
+}
+
+.r-velocidad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.r-velocidad input {
+  width: 90px;
+  accent-color: var(--accent);
+}
+
+.r-siguiente {
+  margin-top: 8px;
+}
+
+.r-paleta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.r-pieza {
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  color: #fff;
+}
+
+.r-pieza:active {
+  transform: translateY(1px);
+}
+
+.accion {
+  --b: #7c3aed;
+}
+
+.ciclo {
+  --b: #d97706;
+}
+
+.mientras {
+  --b: #db2777;
+}
+
+.decision {
+  --b: #059669;
+}
+
+.r-pieza {
+  background: var(--b);
+}
+
+.r-contador {
+  margin: 10px 0 8px;
+}
+
+.r-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.r-lista .r-lista {
+  margin: 6px 0 2px 14px;
+  padding-left: 10px;
+  border-left: 3px solid var(--b);
+}
+
+.r-bloque {
+  border-radius: 10px;
+}
+
+.r-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--b);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.r-bloque.corriendo > .r-fila {
+  outline: 3px solid var(--amarillo);
+  outline-offset: 1px;
+}
+
+.r-fila select {
+  max-width: 100%;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.92);
+  color: #23173d;
+  font-size: 13px;
+}
+
+.r-veces {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.r-veces output {
+  min-width: 2ch;
+  text-align: center;
+  font-family: var(--mono);
+}
+
+.r-veces button,
+.r-acciones button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.22);
+  color: #fff;
+  cursor: pointer;
+}
+
+.r-acciones button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.r-acciones {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: auto;
+}
+
+.r-sino {
+  margin: 4px 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.r-aqui {
+  width: 100%;
+  padding: 5px 8px;
+  border: 2px dashed var(--line-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.r-aqui.activo {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.r-borrar {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.r-python {
+  min-height: 120px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 1100px) {
+  .r-rejilla {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .r-escena {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .r-rejilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r-robot {
+    transition: none;
+  }
+}
