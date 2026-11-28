@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ACTIVIDADES, porId } from './actividades/lista';
 import { VISTAS } from './actividades/vistas';
 
-const leerRuta = () => window.location.hash.replace(/^#\/?/, '');
+const leerRuta = () => window.location.hash.replace(/^#\/?/, '').split('?')[0];
 
 function Portada() {
   return (
