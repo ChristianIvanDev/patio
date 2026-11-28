@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ArmaTuObby } from './ArmaTuObby';
 import { ArteConCodigo } from './ArteConCodigo';
 import { CambiaElJuego } from './CambiaElJuego';
+import { CaminoAlumno } from './CaminoAlumno';
 import { ProgramaAlRobot } from './ProgramaAlRobot';
 import { VidaReal } from './VidaReal';
 
@@ -12,4 +13,5 @@ export const VISTAS: Record<string, () => ReactNode> = {
   arte: () => <ArteConCodigo />,
   obby: () => <ArmaTuObby />,
   'vida-real': () => <VidaReal />,
+  camino: () => <CaminoAlumno />,
 };

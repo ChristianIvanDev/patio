@@ -1220,3 +1220,239 @@ code {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---- El camino de un alumno ---- */
+
+.camino {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 22px;
+}
+
+.etapa {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.etapa.amarillo {
+  --etapa: var(--amarillo);
+  --etapa-suave: var(--amarillo-soft);
+}
+
+.etapa.verde {
+  --etapa: var(--verde);
+  --etapa-suave: var(--verde-soft);
+}
+
+.etapa.rosa {
+  --etapa: var(--rosa);
+  --etapa-suave: var(--rosa-soft);
+}
+
+.etapa.morado {
+  --etapa: var(--accent);
+  --etapa-suave: var(--accent-soft);
+}
+
+.etapa-numero {
+  position: sticky;
+  top: 16px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--etapa);
+  color: #fff;
+  font: 600 22px var(--display);
+}
+
+.etapa-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.etapa-cabeza h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.etapa-edad {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--etapa-suave);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.etapa-datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+
+.etapa-datos dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.etapa-datos dd {
+  margin: 2px 0 0;
+}
+
+.demo {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.demo-dos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.demo-instruccion {
+  margin: 0 0 10px;
+  color: var(--ink-2);
+}
+
+.demo-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.demo-orden {
+  margin: 12px 0 0;
+  padding-left: 22px;
+}
+
+.demo-orden li {
+  padding: 2px 0;
+  font-weight: 600;
+}
+
+.demo-orden .bien {
+  color: var(--verde);
+}
+
+.demo-orden .mal {
+  color: var(--rojo);
+}
+
+.demo .aviso {
+  margin-top: 12px;
+}
+
+.demo-otra {
+  margin-top: 10px;
+}
+
+.demo-codigo {
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.demo-entrada {
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 2px solid #fde68a;
+  border-radius: 4px 4px 0 0;
+  background: rgb(253 230 138 / 0.15);
+  color: #fde68a;
+  font: inherit;
+  font-weight: 600;
+}
+
+.demo-entrada[type='number'] {
+  width: 4.5ch;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.demo-consola {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #0f0b1a;
+  color: #86efac;
+  font: 13.5px/1.6 var(--mono);
+}
+
+.demo-bloque {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 0 auto 8px;
+}
+
+.demo-fondo input {
+  height: 40px;
+  padding: 2px;
+}
+
+.demo-pagina {
+  overflow: hidden;
+  border: 2px solid var(--line-strong);
+  border-radius: 12px;
+  color: #1f1a2d;
+}
+
+.demo-barra {
+  display: flex;
+  gap: 5px;
+  padding: 7px 10px;
+  background: rgb(0 0 0 / 0.08);
+}
+
+.demo-barra span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.2);
+}
+
+.demo-pagina h4 {
+  margin: 12px 14px 4px;
+  font: 600 22px var(--display);
+  overflow-wrap: anywhere;
+}
+
+.demo-pagina p {
+  margin: 0 14px 14px;
+  overflow-wrap: anywhere;
+}
+
+.camino-final {
+  margin: 26px 0 0;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .demo-dos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .etapa {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .etapa-numero {
+    position: static;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+}
