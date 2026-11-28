@@ -1040,3 +1040,183 @@ code {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+/* ---- Programar para la vida real ---- */
+
+.v-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.v-herramienta > p:first-of-type {
+  margin: 0 0 14px;
+}
+
+.v-campos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.campo {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.campo.ancho {
+  grid-column: 1 / -1;
+}
+
+.campo input,
+.v-agregar input,
+.v-tareas input,
+.v-tareas select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 2px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 16px;
+}
+
+.campo input:focus,
+.v-agregar input:focus,
+.v-tareas input:focus,
+.v-tareas select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.v-respuesta {
+  margin: 16px 0 10px;
+  font: 600 20px/1.35 var(--display);
+  color: var(--accent-ink);
+}
+
+.v-grafica {
+  display: block;
+  width: 100%;
+}
+
+.v-barra {
+  fill: var(--accent);
+  opacity: 0.35;
+}
+
+.v-barra.lista {
+  fill: var(--verde);
+  opacity: 1;
+}
+
+.v-meta {
+  stroke: var(--rosa);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.v-texto {
+  font: 12px var(--font);
+  fill: var(--muted);
+}
+
+.v-personas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.v-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px 5px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.v-chip button,
+.v-quitar {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.v-chip button:hover,
+.v-quitar:hover {
+  background: var(--rosa-soft);
+}
+
+.v-agregar {
+  display: flex;
+  gap: 6px;
+}
+
+.v-agregar input {
+  width: 140px;
+}
+
+.v-tareas {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.v-tareas li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px 28px;
+  align-items: center;
+  gap: 6px;
+}
+
+.v-tareas select {
+  color: var(--amarillo);
+  letter-spacing: 1px;
+}
+
+.v-resultado {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.v-persona {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.v-persona strong {
+  font: 600 18px var(--display);
+}
+
+.v-persona ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+@media (max-width: 520px) {
+  .v-campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
